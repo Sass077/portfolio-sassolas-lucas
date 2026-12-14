@@ -291,13 +291,15 @@ main {
 }
 
 /* --- INFO-BULLE SUR LES COMPÉTENCES (page compétences) --- */
-.comp .code {
+.comp .code,
+.has-tip {
   position: relative;
   cursor: help;
   outline-offset: 4px;
 }
 
-.comp .code::after {
+.comp .code::after,
+.has-tip::after {
   content: attr(data-titre);
   position: absolute;
   left: 0;
@@ -320,7 +322,9 @@ main {
 }
 
 .comp .code:hover::after,
-.comp .code:focus::after {
+.comp .code:focus::after,
+.has-tip:hover::after,
+.has-tip:focus::after {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -395,18 +399,19 @@ footer h2 {
   color: #fff;
 }
 
-footer .legal-line {
-  width: 100%;
-  border-top: 1px solid var(--couleur-secondaire);
-  padding-top: 16px;
-  font-size: 0.85rem;
-}
 footer .logo-footer {
   display: block;
   width: 110px;
   height: auto;
   margin-top: 16px;
   border-radius: 6px;
+}
+
+footer .legal-line {
+  width: 100%;
+  border-top: 1px solid var(--couleur-secondaire);
+  padding-top: 16px;
+  font-size: 0.85rem;
 }
 
 /* 6. RESPONSIVE */
@@ -454,5 +459,4 @@ footer .logo-footer {
     border-radius: 4px;
     font-weight: bold;
   }
-
 }
