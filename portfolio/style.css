@@ -14,6 +14,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* évite que les ancres (#sts, #e5...) passent sous le header fixe */
+  scroll-padding-top: 90px;
+}
+
 body {
   margin: 0;
   font-family: 'Hanken Grotesk', Arial, sans-serif;
@@ -56,6 +61,10 @@ ul, ol {
 /* 2. NAVIGATION ET MENU MOBILE     */
 .nav {
   background: var(--couleur-primaire);
+  /* header toujours visible, même en faisant défiler la page */
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .nav-in {
@@ -272,6 +281,96 @@ main {
   padding: 24px;
 }
 
+/* --- LOGO DE L'ÉTABLISSEMENT (page de garde) --- */
+.logo-etab {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+/* --- INFO-BULLE SUR LES COMPÉTENCES (page compétences) --- */
+.comp .code {
+  position: relative;
+  cursor: help;
+  outline-offset: 4px;
+}
+
+.comp .code::after {
+  content: attr(data-titre);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(320px, 80vw);
+  background: var(--couleur-primaire);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.comp .code:hover::after,
+.comp .code:focus::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* --- PAGE STAGE : une flexbox par année --- */
+.stage-annee {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 4px solid var(--couleur-primaire);
+}
+
+.stage-annee .block {
+  padding: 0;
+  border-top: 0;
+}
+
+.annee-badge {
+  align-self: flex-start;
+  margin: 0;
+  background: var(--couleur-primaire);
+  color: #fff;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 20px;
+}
+
+/* --- PAGE VEILLE : date, auteur, source --- */
+.vmeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.vmeta li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.vmeta .k {
+  flex: 0 0 80px;
+  font-weight: 600;
+}
+
 /* 5. PIED DE PAGE   */
 
 footer {
@@ -301,6 +400,13 @@ footer .legal-line {
   border-top: 1px solid var(--couleur-secondaire);
   padding-top: 16px;
   font-size: 0.85rem;
+}
+footer .logo-footer {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin-top: 16px;
+  border-radius: 6px;
 }
 
 /* 6. RESPONSIVE */
@@ -348,4 +454,5 @@ footer .legal-line {
     border-radius: 4px;
     font-weight: bold;
   }
+
 }
